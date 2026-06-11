@@ -1,0 +1,85 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Thank You — Digital Barakah</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link href="https://fonts.googleapis.com/css2?family=Young+Serif&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+
+  <!-- Meta Pixel - Purchase Event -->
+  <script>
+    !function(f,b,e,v,n,t,s){if(f.fbq)return;n=f.fbq=function(){n.callMethod?
+    n.callMethod.apply(n,arguments):n.queue.push(arguments)};if(!f._fbq)f._fbq=n;
+    n.push=n;n.loaded=!0;n.version='2.0';n.queue=[];t=b.createElement(e);t.async=!0;
+    t.src=v;s=b.getElementsByTagName(e)[0];s.parentNode.insertBefore(t,s)}(window,
+    document,'script','https://connect.facebook.net/en_US/fbevents.js');
+    fbq('init', '1533535435024966');
+    fbq('track', 'PageView');
+    fbq('track', 'Purchase', {value: 27.00, currency: 'USD'});
+  </script>
+
+  <!-- GA4 -->
+  <script async src="https://www.googletagmanager.com/gtag/js?id=G-Y6X2HGXL1L"></script>
+  <script>
+    window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments)}
+    gtag('js',new Date());gtag('config','G-Y6X2HGXL1L');
+    gtag('event','purchase',{value:27,currency:'USD'});
+  </script>
+
+  <style>
+    *{margin:0;padding:0;box-sizing:border-box}
+    body{font-family:'Plus Jakarta Sans',sans-serif;background:#F5F0EB;
+      min-height:100vh;display:flex;align-items:center;justify-content:center;
+      padding:24px;text-align:center}
+    .card{max-width:500px;background:#fff;border-radius:16px;padding:48px 36px;
+      box-shadow:0 8px 32px rgba(0,0,0,0.06)}
+    h1{font-family:'Young Serif',serif;font-size:28px;color:#1E2D3D;margin-bottom:8px}
+    .sub{font-size:15px;color:#777;margin-bottom:28px;line-height:1.6}
+    .steps{text-align:left;margin-bottom:28px}
+    .step{display:flex;gap:12px;padding:12px 0;border-bottom:1px solid #E8E3DC;
+      font-size:14px;color:#3D3D3D;align-items:flex-start}
+    .step:last-child{border-bottom:none}
+    .step-num{background:#2A6B6B;color:#fff;width:24px;height:24px;border-radius:12px;
+      display:flex;align-items:center;justify-content:center;font-size:11px;
+      font-weight:700;flex-shrink:0;margin-top:1px}
+    .btn{display:inline-block;background:#B85C38;color:#fff;padding:14px 32px;
+      border-radius:8px;font-size:15px;font-weight:700;text-decoration:none;
+      transition:background 0.2s}
+    .btn:hover{background:#A04E2E}
+    .note{font-size:12px;color:#bbb;margin-top:16px;line-height:1.5}
+    .footer{margin-top:32px;font-size:11px;color:#ccc}
+    .footer a{color:#7A8B6F;text-decoration:none}
+  </style>
+</head>
+<body>
+  <div class="card">
+    <h1>Jazāk Allāhu Khairan! 🤲</h1>
+    <p class="sub">Your Digital Barakah Masterclass is on its way.<br>
+    Check your email for the download link from Gumroad.</p>
+
+    <div class="steps">
+      <div class="step">
+        <div class="step-num">1</div>
+        <div>Check your email — including spam and promotions folders</div>
+      </div>
+      <div class="step">
+        <div class="step-num">2</div>
+        <div>Download the PDF and save it to your device</div>
+      </div>
+      <div class="step">
+        <div class="step-num">3</div>
+        <div>Start with Module 1 tonight — it takes just 10 minutes</div>
+      </div>
+    </div>
+
+    <a href="/generator" class="btn">Open the AI Generator →</a>
+    <p class="note">Use the free generator alongside the Masterclass for best results.<br>
+    It will personalise everything to your specific niche.</p>
+
+    <div class="footer">
+      <a href="https://instagram.com/digibarakah" target="_blank">@digibarakah</a> · © 2026 Digital Barakah
+    </div>
+  </div>
+</body>
+</html>

@@ -1,0 +1,26 @@
+[functions]
+  directory = "netlify/functions"
+  node_bundler = "none"
+
+[build]
+  publish = "."
+
+[[redirects]]
+  from = "/free"
+  to = "/generator"
+  status = 301
+
+[[redirects]]
+  from = "/freebie"
+  to = "/generator"
+  status = 301
+
+[[redirects]]
+  from = "/buy"
+  to = "https://sunnahwave.gumroad.com/l/HalalIncomeMasterclass"
+  status = 302
+
+[[redirects]]
+  from = "/masterclass"
+  to = "https://sunnahwave.gumroad.com/l/HalalIncomeMasterclass"
+  status = 302

@@ -1,0 +1,528 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Free Halal Business Plan Generator — Digital Barakah</title>
+  <meta name="description" content="Answer 6 questions. Get a personalised halal business plan in 2 minutes. Free AI tool for Muslim entrepreneurs.">
+  <meta property="og:title" content="Free Halal Business Plan Generator">
+  <meta property="og:description" content="Your halal business plan in 2 minutes. Free.">
+  <meta property="og:url" content="https://digibarakah.com/generator">
+  <meta property="og:image" content="https://digibarakah.com/og-image.png">
+  <link rel="icon" type="image/png" sizes="32x32" href="/favicon-32x32.png">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Young+Serif&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+
+  <!-- GA4 -->
+  <script async src="https://www.googletagmanager.com/gtag/js?id=G-Y6X2HGXL1L"></script>
+  <script>
+    window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments)}
+    gtag('js',new Date());gtag('config','G-Y6X2HGXL1L');
+  </script>
+
+  <!-- Meta Pixel -->
+  <script>
+    !function(f,b,e,v,n,t,s){if(f.fbq)return;n=f.fbq=function(){n.callMethod?
+    n.callMethod.apply(n,arguments):n.queue.push(arguments)};if(!f._fbq)f._fbq=n;
+    n.push=n;n.loaded=!0;n.version='2.0';n.queue=[];t=b.createElement(e);t.async=!0;
+    t.src=v;s=b.getElementsByTagName(e)[0];s.parentNode.insertBefore(t,s)}(window,
+    document,'script','https://connect.facebook.net/en_US/fbevents.js');
+    fbq('init','1533535435024966');fbq('track','PageView');
+  </script>
+
+  <style>
+    *,*::before,*::after{margin:0;padding:0;box-sizing:border-box}
+    :root{--cream:#F5F0EB;--dark:#1E2D3D;--terra:#B85C38;--terra-h:#A04E2E;
+      --teal:#2A6B6B;--sage:#7A8B6F;--white:#FDFBF8;--border:#E8E3DC;
+      --text:#3D3D3D;--light:#777;--serif:'Young Serif',Georgia,serif;
+      --sans:'Plus Jakarta Sans',-apple-system,sans-serif}
+    html{scroll-behavior:smooth}
+    body{font-family:var(--sans);color:var(--text);background:var(--cream);line-height:1.7;-webkit-font-smoothing:antialiased;min-height:100vh}
+
+    .nav{position:fixed;top:0;left:0;right:0;z-index:100;background:rgba(245,240,235,0.92);backdrop-filter:blur(12px);-webkit-backdrop-filter:blur(12px);border-bottom:1px solid var(--border)}
+    .nav-inner{max-width:700px;margin:0 auto;padding:14px 20px;display:flex;justify-content:space-between;align-items:center}
+    .nav-logo{font-family:var(--serif);font-size:17px;color:var(--dark);text-decoration:none}
+    .nav-back{font-size:13px;color:var(--light);text-decoration:none}
+
+    .container{max-width:620px;margin:0 auto;padding:80px 20px 40px}
+
+    /* WIZARD */
+    .progress{display:flex;gap:4px;margin-bottom:36px}
+    .progress-dot{flex:1;height:4px;border-radius:2px;background:var(--border);transition:background 0.3s}
+    .progress-dot.active{background:var(--terra)}
+    .progress-dot.done{background:var(--teal)}
+
+    .question{font-family:var(--serif);font-size:22px;color:var(--dark);line-height:1.3;margin-bottom:8px}
+    .subtext{font-size:13px;color:var(--light);margin-bottom:28px}
+
+    .text-input{width:100%;padding:16px 20px;border:1px solid var(--border);border-radius:8px;background:var(--white);color:var(--dark);font-size:15px;font-family:var(--sans);outline:none;transition:border 0.2s}
+    .text-input:focus{border-color:var(--terra)}
+
+    .option-btn{display:block;width:100%;padding:14px 20px;margin-bottom:8px;border:1px solid var(--border);border-radius:8px;background:var(--white);color:var(--text);font-size:14px;text-align:left;cursor:pointer;font-family:var(--sans);transition:all 0.15s}
+    .option-btn:hover{border-color:var(--sage)}
+    .option-btn.selected{border-color:var(--terra);background:rgba(184,92,56,0.06)}
+
+    .multi-wrap{display:flex;flex-wrap:wrap;gap:8px}
+    .multi-btn{padding:10px 18px;border:1px solid var(--border);border-radius:20px;background:var(--white);color:var(--light);font-size:13px;cursor:pointer;font-family:var(--sans);transition:all 0.15s}
+    .multi-btn.selected{border-color:var(--terra);background:rgba(184,92,56,0.08);color:var(--dark)}
+    .multi-note{width:100%;font-size:11px;color:var(--light);margin-top:8px}
+
+    .nav-buttons{display:flex;justify-content:space-between;margin-top:36px;gap:12px}
+    .btn-back,.btn-sec{padding:12px 24px;border:1px solid var(--border);border-radius:8px;background:none;color:var(--light);font-size:14px;cursor:pointer;font-family:var(--sans)}
+    .btn-back:disabled{opacity:0.3;cursor:default}
+    .btn-next{padding:12px 32px;border:none;border-radius:8px;background:var(--terra);color:#fff;font-size:14px;font-weight:700;cursor:pointer;font-family:var(--sans);transition:background 0.2s}
+    .btn-next:hover{background:var(--terra-h)}
+    .btn-next:disabled{background:var(--border);cursor:default}
+    .btn-gen{background:var(--teal)}.btn-gen:hover{background:#236060}
+
+    /* LOADING */
+    .loading{text-align:center;padding:80px 20px}
+    .loading h2{font-family:var(--serif);font-size:22px;color:var(--dark);margin-bottom:20px}
+    .ld-bar{width:100%;max-width:400px;height:6px;background:var(--border);border-radius:3px;overflow:hidden;margin:0 auto 16px}
+    .ld-fill{height:100%;background:linear-gradient(90deg,var(--terra),var(--teal));border-radius:3px;transition:width 0.8s}
+    .ld-status{font-size:13px;color:var(--light)}
+    .ld-note{font-size:11px;color:#bbb;margin-top:20px}
+
+    /* RESULTS */
+    .results{display:none}.results.show{display:block}
+    .results-header{text-align:center;margin-bottom:24px}
+    .results-header h2{font-family:var(--serif);font-size:24px;color:var(--dark);margin-bottom:4px}
+    .results-header p{font-size:13px;color:var(--light)}
+
+    .tabs{display:flex;gap:4px;overflow-x:auto;padding-bottom:8px;margin-bottom:16px;-webkit-overflow-scrolling:touch}
+    .tab{padding:8px 14px;border:1px solid var(--border);border-radius:6px;font-size:11px;font-weight:500;cursor:pointer;white-space:nowrap;flex-shrink:0;font-family:var(--sans);background:var(--white);color:var(--light);transition:all 0.15s}
+    .tab.active{background:var(--terra);color:#fff;border-color:var(--terra)}
+    .tab.locked::after{content:' 🔒';font-size:9px}
+
+    .panel{display:none;background:var(--white);border-radius:10px;border:1px solid var(--border);padding:24px;min-height:200px;position:relative}
+    .panel.active{display:block}
+    .panel h3{font-family:var(--serif);font-size:18px;color:var(--dark);margin-bottom:4px}
+    .panel .tag{font-size:11px;margin-bottom:14px;display:block}
+    .tag-free{color:var(--teal)}.tag-locked{color:var(--terra)}
+    .panel-content{font-size:14px;color:var(--text);line-height:1.8;white-space:pre-wrap;word-break:break-word}
+
+    .copy-btn{position:absolute;top:20px;right:20px;padding:5px 12px;border:1px solid var(--border);border-radius:5px;background:none;color:var(--light);font-size:11px;cursor:pointer;font-family:var(--sans)}
+    .copy-btn:hover{border-color:var(--terra);color:var(--terra)}
+
+    /* BLUR OVERLAY */
+    .blur-overlay{position:relative}
+    .blur-overlay .panel-content{filter:blur(6px);user-select:none;pointer-events:none}
+    .blur-msg{position:absolute;top:50%;left:50%;transform:translate(-50%,-50%);background:var(--white);border:1px solid var(--border);border-radius:12px;padding:28px 24px;text-align:center;width:90%;max-width:400px;box-shadow:0 8px 32px rgba(0,0,0,0.08);z-index:2}
+    .blur-msg h4{font-family:var(--serif);font-size:18px;color:var(--dark);margin-bottom:8px}
+    .blur-msg p{font-size:13px;color:var(--light);margin-bottom:16px}
+    .gate-email{width:100%;padding:12px 16px;border:1px solid var(--border);border-radius:6px;font-size:14px;font-family:var(--sans);margin-bottom:8px;outline:none}
+    .gate-email:focus{border-color:var(--terra)}
+    .gate-submit{width:100%;padding:12px;border:none;border-radius:6px;background:var(--teal);color:#fff;font-size:14px;font-weight:700;cursor:pointer;font-family:var(--sans)}
+    .gate-submit:hover{background:#236060}
+    .gate-note{font-size:10px;color:#bbb;margin-top:8px}
+    .hp-field{position:absolute;left:-9999px;opacity:0;height:0}
+
+    /* SHARE */
+    .share-bar{display:flex;gap:8px;margin-top:20px;flex-wrap:wrap}
+    .share-btn{flex:1;min-width:100px;padding:10px 14px;border:1px solid var(--border);border-radius:6px;background:var(--white);font-size:12px;font-weight:600;cursor:pointer;font-family:var(--sans);color:var(--text);text-align:center;text-decoration:none;transition:border 0.15s}
+    .share-btn:hover{border-color:var(--terra)}
+
+    /* UPSELL */
+    .upsell{margin-top:24px;padding:24px;background:var(--dark);border-radius:10px;text-align:center}
+    .upsell p{font-size:14px;color:#9AA8B4;margin-bottom:4px}
+    .upsell h3{font-family:var(--serif);font-size:18px;color:#fff;margin-bottom:12px}
+    .upsell a{display:inline-block;background:var(--terra);color:#fff;padding:12px 28px;border-radius:6px;font-size:14px;font-weight:700;text-decoration:none}
+    .upsell .sub{margin-top:10px;font-size:12px;color:#5A6A7A}
+
+    .watermark{text-align:center;margin-top:20px;padding:12px;font-size:11px;color:#bbb}
+    .watermark a{color:var(--sage);text-decoration:none}
+
+    /* CAPACITY / LIMIT MESSAGE */
+    .limit-msg{text-align:center;padding:40px 20px;background:var(--white);border-radius:10px;border:1px solid var(--border)}
+    .limit-msg h3{font-family:var(--serif);font-size:20px;color:var(--dark);margin-bottom:8px}
+    .limit-msg p{font-size:14px;color:var(--light);margin-bottom:16px}
+
+    .footer{text-align:center;padding:24px;font-size:11px;color:#bbb;margin-top:40px;border-top:1px solid var(--border)}
+    .footer a{color:var(--sage);text-decoration:none}
+    .hidden{display:none!important}
+
+    @media(max-width:500px){.question{font-size:19px}.tabs{gap:3px}.tab{padding:6px 10px;font-size:10px}}
+  </style>
+</head>
+<body>
+
+<nav class="nav"><div class="nav-inner">
+  <a href="/" class="nav-logo">Digital Barakah</a>
+  <a href="/" class="nav-back">← Back to site</a>
+</div></nav>
+
+<div class="container">
+  <div id="wizard">
+    <div class="progress" id="progress"></div>
+    <div id="qArea"></div>
+    <div class="nav-buttons">
+      <button class="btn-back" id="btnBack" disabled>← Back</button>
+      <button class="btn-next" id="btnNext" disabled>Next →</button>
+    </div>
+  </div>
+
+  <div id="loadingScreen" class="loading hidden">
+    <h2>Building your halal business plan...</h2>
+    <div class="ld-bar"><div class="ld-fill" id="ldFill" style="width:0%"></div></div>
+    <div class="ld-status" id="ldStatus">Preparing your plan...</div>
+    <div class="ld-note">Takes about 15 seconds. Bismillāh.</div>
+  </div>
+
+  <div id="resultsArea" class="results">
+    <div class="results-header">
+      <h2>Your Halal Business Plan</h2>
+      <p>Personalised. Actionable. Ready to implement.</p>
+    </div>
+    <div class="tabs" id="tabs"></div>
+    <div id="panels"></div>
+    <div class="share-bar">
+      <a class="share-btn" id="shareWA" href="#" target="_blank">📱 WhatsApp</a>
+      <button class="share-btn" id="shareCopy">📋 Copy Link</button>
+      <a class="share-btn" id="shareX" href="#" target="_blank">𝕏 Twitter</a>
+    </div>
+    <div class="upsell">
+      <p>This plan shows you WHAT to build.</p>
+      <h3>Want the step-by-step HOW?</h3>
+      <a href="https://sunnahwave.gumroad.com/l/HalalIncomeMasterclass?utm_source=generator&utm_medium=organic&utm_campaign=upsell" id="mcLink" onclick="trackMC()">Get the Masterclass — $27</a>
+      <div class="sub">78 pages · 9 modules · 40+ copy-paste AI prompts</div>
+    </div>
+    <div class="watermark">Generated by <a href="https://digibarakah.com/generator">digibarakah.com/generator</a></div>
+    <button class="btn-sec" style="margin-top:20px;width:100%" onclick="startOver()">Start Over</button>
+  </div>
+</div>
+
+<footer class="footer">© 2026 Digital Barakah · <a href="https://instagram.com/digibarakah" target="_blank">@digibarakah</a></footer>
+
+<script>
+const STEPS=[
+  {id:'niche',type:'text',q:'What topic are you passionate about or experienced in?',sub:"Don't overthink it — pick what feels natural.",ph:'e.g. Islamic parenting, halal fitness, Quran journaling, budgeting...'},
+  {id:'audience',type:'select',q:'Who do you want to help?',sub:'Pick the group closest to your heart.',opts:[
+    {v:'Muslim women — sisters, mothers, hijabis',l:'Muslim women (sisters, mums, hijabis)'},
+    {v:'Muslim men — brothers, providers, builders',l:'Muslim men (brothers, providers)'},
+    {v:'Muslim parents — raising kids with deen',l:'Muslim parents'},
+    {v:'Muslim youth and students aged 18-25',l:'Muslim youth & students (18-25)'},
+    {v:'Muslim professionals seeking freedom from corporate',l:'Muslim professionals'},
+    {v:'Muslims broadly — anyone seeking halal solutions',l:'All Muslims (broad)'}]},
+  {id:'vibe',type:'multi',q:'What should your brand feel like?',sub:'Pick 2-3 words.',opts:['Calm & peaceful','Modern & clean','Warm & friendly','Bold & confident','Elegant & premium','Minimal & simple','Islamic & spiritual','Playful & light']},
+  {id:'experience',type:'select',q:"What's your experience level?",sub:'The output adjusts to match.',opts:[
+    {v:'Complete beginner — never sold anything online',l:'Complete beginner'},
+    {v:'Some knowledge — watched videos but not started',l:'Some knowledge'},
+    {v:'Started but stuck — have ideas, no sales yet',l:'Started but stuck'}]},
+  {id:'time',type:'select',q:'How much time can you commit daily?',sub:'After work, family, and salah.',opts:[
+    {v:'30 minutes',l:'30 minutes'},{v:'1 hour',l:'1 hour'},{v:'2 hours',l:'2 hours'},{v:'3+ hours',l:'3+ hours'}]},
+  {id:'country',type:'select',q:'Where are you based?',sub:'Affects platform recommendations.',opts:[
+    {v:'United Kingdom',l:'United Kingdom'},{v:'United States',l:'United States'},
+    {v:'Canada',l:'Canada'},{v:'Australia',l:'Australia'},
+    {v:'UAE / Gulf',l:'UAE / Gulf'},{v:'Malaysia / Southeast Asia',l:'Malaysia / SEA'},
+    {v:'Europe',l:'Europe (other)'},{v:'Other',l:'Other'}]}
+];
+
+const SECTIONS=[
+  {id:'niche',label:'Niche Ideas',icon:'💡',free:true},
+  {id:'avatar',label:'Buyer Avatar',icon:'👤',free:true},
+  {id:'brand',label:'Brand Identity',icon:'🎨',free:true},
+  {id:'offer',label:'Your Product',icon:'📦',free:false},
+  {id:'content',label:'Content Plan',icon:'📱',free:false},
+  {id:'first_steps',label:'30-Day Plan',icon:'🚀',free:false},
+  {id:'monetisation',label:'Revenue Model',icon:'💰',free:false},
+  {id:'tools',label:'Tool Stack',icon:'🛠️',free:false},
+  {id:'halal_check',label:'Halal Check',icon:'✅',free:false}
+];
+
+let step=0, answers={}, results={}, emailUnlocked=false;
+
+// === RATE LIMIT (client-side) ===
+function getUsageToday(){
+  const d=new Date().toDateString();
+  const s=JSON.parse(localStorage.getItem('db_gen_usage')||'{}');
+  if(s.date!==d) return 0;
+  return s.count||0;
+}
+function recordLocalUsage(){
+  const d=new Date().toDateString();
+  const s=JSON.parse(localStorage.getItem('db_gen_usage')||'{}');
+  const c=(s.date===d)?(s.count||0)+1:1;
+  localStorage.setItem('db_gen_usage',JSON.stringify({date:d,count:c}));
+}
+function canGenerate(){ return getUsageToday()<2; }
+
+// === GA4 EVENTS ===
+function track(name,params){
+  if(typeof gtag==='function') gtag('event',name,params||{});
+}
+function trackMC(){
+  track('masterclass_click',{source:'generator'});
+}
+
+// === WIZARD ===
+function renderProgress(){
+  document.getElementById('progress').innerHTML=STEPS.map((_,i)=>
+    `<div class="progress-dot ${i<step?'done':i===step?'active':''}"></div>`).join('');
+}
+
+function renderQ(){
+  const s=STEPS[step],el=document.getElementById('qArea');
+  let h=`<div class="question">${s.q}</div><div class="subtext">${s.sub}</div>`;
+  if(s.type==='text') h+=`<input class="text-input" id="si" placeholder="${s.ph}" value="${answers[s.id]||''}" autofocus>`;
+  else if(s.type==='select') h+=s.opts.map(o=>`<button class="option-btn ${answers[s.id]===o.v?'selected':''}" data-v="${o.v}">${o.l}</button>`).join('');
+  else if(s.type==='multi'){
+    const sel=answers[s.id]||[];
+    h+='<div class="multi-wrap">'+s.opts.map(o=>`<button class="multi-btn ${sel.includes(o)?'selected':''}" data-v="${o}">${o}</button>`).join('')+'<div class="multi-note">Select 2-3</div></div>';
+  }
+  el.innerHTML=h;
+
+  if(s.type==='text'){
+    const inp=document.getElementById('si');
+    inp.addEventListener('input',()=>{answers[s.id]=inp.value;updBtn()});
+    inp.addEventListener('keydown',e=>{if(e.key==='Enter'&&canP())adv()});
+    inp.focus();
+  } else if(s.type==='select'){
+    el.querySelectorAll('.option-btn').forEach(b=>b.addEventListener('click',()=>{
+      answers[s.id]=b.dataset.v;
+      el.querySelectorAll('.option-btn').forEach(x=>x.classList.remove('selected'));
+      b.classList.add('selected');updBtn();
+    }));
+  } else {
+    el.querySelectorAll('.multi-btn').forEach(b=>b.addEventListener('click',()=>{
+      const sel=answers[s.id]||[];
+      if(sel.includes(b.dataset.v)) answers[s.id]=sel.filter(x=>x!==b.dataset.v);
+      else if(sel.length<3) answers[s.id]=[...sel,b.dataset.v];
+      b.classList.toggle('selected');updBtn();
+    }));
+  }
+  updBtn();
+}
+
+function canP(){
+  const s=STEPS[step],v=answers[s.id];
+  if(s.type==='text') return v&&v.trim().length>2;
+  if(s.type==='multi') return v&&v.length>=2;
+  return !!v;
+}
+
+function updBtn(){
+  document.getElementById('btnBack').disabled=step===0;
+  const n=document.getElementById('btnNext');
+  n.disabled=!canP();
+  if(step===STEPS.length-1){n.textContent='Generate My Plan ✦';n.classList.add('btn-gen')}
+  else{n.textContent='Next →';n.classList.remove('btn-gen')}
+}
+
+function adv(){
+  if(step===0) track('generator_started',{niche:answers.niche||''});
+  if(step<STEPS.length-1){step++;renderProgress();renderQ()}
+  else startGen();
+}
+
+document.getElementById('btnNext').addEventListener('click',adv);
+document.getElementById('btnBack').addEventListener('click',()=>{if(step>0){step--;renderProgress();renderQ()}});
+
+// === GENERATION ===
+async function startGen(){
+  if(!canGenerate()){
+    document.getElementById('wizard').classList.add('hidden');
+    document.getElementById('resultsArea').classList.add('show');
+    document.getElementById('panels').innerHTML=`<div class="limit-msg">
+      <h3>You've used your 2 free plans for today</h3>
+      <p>Come back tomorrow for a fresh generation — or get the complete system now.</p>
+      <a href="https://sunnahwave.gumroad.com/l/HalalIncomeMasterclass?utm_source=generator&utm_medium=organic&utm_campaign=limit" style="display:inline-block;background:var(--terra);color:#fff;padding:12px 28px;border-radius:6px;font-weight:700;text-decoration:none;margin-top:12px" onclick="trackMC()">Get the Masterclass — $27</a></div>`;
+    document.getElementById('tabs').innerHTML='';
+    return;
+  }
+
+  document.getElementById('wizard').classList.add('hidden');
+  document.getElementById('loadingScreen').classList.remove('hidden');
+
+  const fill=document.getElementById('ldFill');
+  const stat=document.getElementById('ldStatus');
+  const msgs=['Analysing your niche...','Profiling your ideal buyer...','Designing your brand...','Structuring your product...','Planning your content...','Mapping your first 30 days...','Building revenue model...','Selecting your tools...','Running halal check...'];
+  let mi=0;
+  const ticker=setInterval(()=>{
+    mi++;if(mi<msgs.length) stat.textContent=msgs[mi];
+    fill.style.width=Math.min(90,mi*10)+'%';
+  },1500);
+
+  try{
+    const res=await fetch('/.netlify/functions/generate',{
+      method:'POST',
+      headers:{'Content-Type':'application/json'},
+      body:JSON.stringify({
+        niche:answers.niche,
+        audience:answers.audience,
+        vibe:(answers.vibe||[]).join(', '),
+        experience:answers.experience,
+        time:answers.time,
+        country:answers.country
+      })
+    });
+
+    clearInterval(ticker);
+
+    if(res.status===429){
+      const err=await res.json();
+      fill.style.width='100%';
+      document.getElementById('loadingScreen').classList.add('hidden');
+      document.getElementById('resultsArea').classList.add('show');
+      document.getElementById('tabs').innerHTML='';
+      document.getElementById('panels').innerHTML=`<div class="limit-msg">
+        <h3>${err.error==='capacity'?"We're at capacity today":"Daily limit reached"}</h3>
+        <p>${err.message}</p>
+        <!-- BEEHIIV EMBED: Paste your Beehiiv signup form embed code here for capacity waitlist -->
+      </div>`;
+      return;
+    }
+
+    if(!res.ok) throw new Error('API error '+res.status);
+
+    results=await res.json();
+    if(results.error) throw new Error(results.message||'Generation failed');
+
+    recordLocalUsage();
+    fill.style.width='100%';
+    stat.textContent='Your plan is ready!';
+    track('generator_completed',{niche:answers.niche});
+
+    await new Promise(r=>setTimeout(r,600));
+    showResults();
+
+  }catch(err){
+    clearInterval(ticker);
+    fill.style.width='100%';
+    stat.textContent='';
+    document.getElementById('loadingScreen').innerHTML=`
+      <div class="limit-msg">
+        <h3>Something went wrong</h3>
+        <p>${err.message||'Please try again in a moment.'}</p>
+        <button class="btn-next" onclick="location.reload()" style="margin-top:16px">Try Again</button>
+      </div>`;
+  }
+}
+
+// === RESULTS ===
+function showResults(){
+  document.getElementById('loadingScreen').classList.add('hidden');
+  const ra=document.getElementById('resultsArea');
+  ra.classList.add('show');
+
+  const tabsEl=document.getElementById('tabs');
+  tabsEl.innerHTML=SECTIONS.map((s,i)=>`<button class="tab ${i===0?'active':''} ${!s.free&&!emailUnlocked?'locked':''}" data-id="${s.id}" data-free="${s.free}">${s.icon} ${s.label}</button>`).join('');
+
+  const panelsEl=document.getElementById('panels');
+  panelsEl.innerHTML=SECTIONS.map((s,i)=>{
+    const locked=!s.free&&!emailUnlocked;
+    return `<div class="panel ${i===0?'active':''} ${locked?'blur-overlay':''}" id="p-${s.id}">
+      ${!locked?`<button class="copy-btn" onclick="copyS('${s.id}')">Copy</button>`:''}
+      <h3>${s.icon} ${s.label}</h3>
+      <span class="tag ${s.free?'tag-free':'tag-locked'}">${s.free?'✦ Free section':'🔓 Unlock with email'}</span>
+      <div class="panel-content">${fmt(results[s.id]||'')}</div>
+      ${locked?`<div class="blur-msg">
+        <h4>Unlock this section</h4>
+        <p>Enter your email to reveal all 6 remaining sections — free.</p>
+        <input type="email" class="gate-email" placeholder="your@email.com" id="ge-${s.id}">
+        <input type="text" class="hp-field" name="website" tabindex="-1" autocomplete="off" id="hp-${s.id}">
+        <button class="gate-submit" onclick="unlockEmail('${s.id}')">Unlock Free Sections</button>
+        <div class="gate-note">No spam. Unsubscribe anytime.</div>
+      </div>`:''}
+    </div>`;
+  }).join('');
+
+  tabsEl.querySelectorAll('.tab').forEach(t=>t.addEventListener('click',()=>{
+    const id=t.dataset.id;
+    tabsEl.querySelectorAll('.tab').forEach(x=>x.classList.remove('active'));
+    t.classList.add('active');
+    panelsEl.querySelectorAll('.panel').forEach(p=>p.classList.remove('active'));
+    document.getElementById('p-'+id).classList.add('active');
+  }));
+
+  // Share
+  const url='https://digibarakah.com/generator';
+  const txt='I just got a free AI-generated halal business plan — try it:';
+  document.getElementById('shareWA').href=`https://wa.me/?text=${encodeURIComponent(txt+' '+url)}`;
+  document.getElementById('shareX').href=`https://twitter.com/intent/tweet?text=${encodeURIComponent(txt)}&url=${encodeURIComponent(url)}`;
+  document.getElementById('shareCopy').addEventListener('click',()=>{
+    navigator.clipboard?.writeText(url);
+    document.getElementById('shareCopy').textContent='✓ Copied!';
+    setTimeout(()=>document.getElementById('shareCopy').textContent='📋 Copy Link',2000);
+  });
+}
+
+function fmt(t){
+  if(!t)return'<em>Content not available.</em>';
+  return t.replace(/\n/g,'<br>').replace(/\*\*(.*?)\*\*/g,'<strong>$1</strong>').replace(/\*(.*?)\*/g,'<em>$1</em>');
+}
+
+function copyS(id){
+  navigator.clipboard?.writeText(results[id]||'');
+  const b=document.querySelector(`#p-${id} .copy-btn`);
+  if(b){b.textContent='✓ Copied';setTimeout(()=>b.textContent='Copy',1500);}
+}
+
+// === EMAIL UNLOCK ===
+function unlockEmail(fromId){
+  const email=document.getElementById('ge-'+fromId)?.value;
+  const hp=document.getElementById('hp-'+fromId)?.value;
+
+  if(hp) return; // honeypot triggered — bot
+  if(!email||!email.includes('@')){
+    document.getElementById('ge-'+fromId).style.borderColor='#e74c3c';return;
+  }
+
+  track('email_captured',{source:'generator'});
+
+  // === BEEHIIV: Paste your Beehiiv integration code below ===
+  // Replace TVOJ_PUB_ID and TVOJ_API_KEY with your actual values
+  try{
+    fetch('https://api.beehiiv.com/v2/publications/pub_e9f3e424-8017-44f1-9afd-851e8b33acda/subscriptions',{
+      method:'POST',
+      headers:{'Content-Type':'application/json','Authorization':'Bearer j4lQFpKibyFxTCSBXyyry8JtmzD6zTKAZklCfIc20nA9VfmBp5Tpb8UBU5PgCpD6'},
+      body:JSON.stringify({email:email,utm_source:'generator',utm_medium:'organic'})
+    });
+  }catch(e){}
+  // === END BEEHIIV ===
+
+  emailUnlocked=true;
+
+  // Remove all blur overlays and locks
+  document.querySelectorAll('.blur-overlay').forEach(el=>{
+    el.classList.remove('blur-overlay');
+    const msg=el.querySelector('.blur-msg');if(msg)msg.remove();
+    const pc=el.querySelector('.panel-content');if(pc)pc.style.filter='none';
+    // Add copy button
+    const h3=el.querySelector('h3');
+    const id=el.id.replace('p-','');
+    if(h3&&!el.querySelector('.copy-btn')){
+      const btn=document.createElement('button');btn.className='copy-btn';btn.textContent='Copy';
+      btn.onclick=()=>copyS(id);el.insertBefore(btn,h3);
+    }
+    const tag=el.querySelector('.tag');if(tag){tag.textContent='✦ Unlocked';tag.className='tag tag-free';}
+  });
+  document.querySelectorAll('.tab.locked').forEach(t=>t.classList.remove('locked'));
+
+  // Show first unlocked section
+  const first=SECTIONS.find(s=>!s.free);
+  if(first){
+    document.querySelectorAll('.tab').forEach(t=>t.classList.remove('active'));
+    document.querySelector(`.tab[data-id="${first.id}"]`)?.classList.add('active');
+    document.querySelectorAll('.panel').forEach(p=>p.classList.remove('active'));
+    document.getElementById('p-'+first.id)?.classList.add('active');
+  }
+}
+
+function startOver(){
+  step=0;answers={};results={};emailUnlocked=false;
+  document.getElementById('resultsArea').classList.remove('show');
+  document.getElementById('wizard').classList.remove('hidden');
+  document.getElementById('loadingScreen').classList.add('hidden');
+  document.getElementById('loadingScreen').innerHTML=`
+    <h2>Building your halal business plan...</h2>
+    <div class="ld-bar"><div class="ld-fill" id="ldFill" style="width:0%"></div></div>
+    <div class="ld-status" id="ldStatus">Preparing your plan...</div>
+    <div class="ld-note">Takes about 15 seconds. Bismillāh.</div>`;
+  renderProgress();renderQ();
+}
+
+renderProgress();renderQ();
+</script>
+</body>
+</html>
